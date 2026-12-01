@@ -3,6 +3,11 @@ package trailguide.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+* InMemoryItemRepository.java
+* @author Paul Sheridan and Matthew Rodarmel
+* This program will create the repository in memory.
+**/
 public class InMemoryItemRepository implements ItemRepository {
 
   private final List<Item> trails = new ArrayList<>();
