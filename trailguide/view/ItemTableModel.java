@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
+/**
+* ItemTableModel.java
+* @author Paul Sheridan and Matthew Rodarmel
+* This program creates the table that will be utilized within Main.java
+**/
 public class ItemTableModel extends AbstractTableModel {
   private static final String[] COLUMNS = {"ID", "Name", "Region", "Length in Miles", "Dog Friendly?"};
 
