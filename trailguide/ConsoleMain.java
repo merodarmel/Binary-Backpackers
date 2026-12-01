@@ -11,7 +11,7 @@ import trailguide.model.ItemRepository;
  * and deleting trails using the in-memory repository.
  */
 
-public class Main {
+public class ConsoleMain {
     public static void main(String[] args) {
         ItemRepository repository = new InMemoryItemRepository();
 
