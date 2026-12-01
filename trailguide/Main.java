@@ -6,6 +6,11 @@ import trailguide.model.InMemoryItemRepository;
 import trailguide.view.ItemView;
 import javax.swing.SwingUtilities;
 
+/**
+* Main.java
+* @author Paul Sheridan and Matthew Rodarmel
+* The Main puts all of the other programs together to make everything function
+**/
 public class Main {
   public static void main(String[] args) {
     SwingUtilities.invokeLater(() -> {
