@@ -127,6 +127,11 @@ public class ItemController {
         }
     }
 
+    private void reportFailure(IllegalStateExecption e) {
+        view.showError(e.getMessage() + " Nothing was changed.");
+        System.err.println("Storage problem: " + e.getMessage() + " Cause: " + e.getCause());
+    }
+    
     private void refreshTable() {
         view.showItems(repository.findAll());
     }
