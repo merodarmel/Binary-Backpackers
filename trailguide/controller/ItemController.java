@@ -35,12 +35,15 @@ public class ItemController {
         if (item == null) {
             return;
         }
-
-        Item savedItem = repository.save(item);
-        refreshTable();
-        view.clearForm();
-        view.showMessage("Saved " + savedItem.getName() + " as #"
-                + savedItem.getId() + ".");
+        try {
+            Item savedItem = repository.save(item);
+            refreshTable();
+            view.clearForm();
+            view.showMessage("Saved " + savedItem.getName() + " as #"
+                    + savedItem.getId() + ".");
+        } catch (IllegalStateException e) {
+            reportFailure(e);
+        }
     }
 
     private void updateTrail() {
@@ -54,12 +57,15 @@ public class ItemController {
         if (updatedTrail == null) {
             return;
         }
-
-        repository.save(updatedTrail);
-        refreshTable();
-        view.clearForm();
-        view.showMessage("Updated #" + updatedTrail.getId() + " "
-                + updatedTrail.getName() + ".");
+        try {
+            repository.save(updatedTrail);
+            refreshTable();
+            view.clearForm();
+            view.showMessage("Updated #" + updatedTrail.getId() + " "
+                    + updatedTrail.getName() + ".");
+        } catch (IllegalStateException e) {
+            reportFailure(e);
+        }
     }
 
     private void deleteTrail() {
@@ -75,11 +81,14 @@ public class ItemController {
             view.showMessage("Delete cancelled. Nothing was changed.");
             return;
         }
-
-        repository.deleteById(selectedTrail.getId());
-        refreshTable();
-        view.clearForm();
-        view.showMessage("Deleted " + selectedTrail.getName() + ".");
+        try {
+            repository.deleteById(selectedTrail.getId());
+            refreshTable();
+            view.clearForm();
+            view.showMessage("Deleted " + selectedTrail.getName() + ".");
+        } catch (IllegalStateException e) {
+            reportFailure(e);
+        }
     }
 
     private void clearForm() {
