@@ -158,6 +158,10 @@ public class ItemView extends JFrame {
         statusLabel.setText(message);
     }
 
+    public void showErrorDialog(String message) {
+        JOptionPane.showMessageDialog(this, message, "Trail Guide", JOptionPane.ERROR_MESSAGE);
+    }
+    
     public boolean confirm(String question) {
         int answer = JOptionPane.showConfirmDialog(
                 this, question, "Please confirm", JOptionPane.YES_NO_OPTION);
