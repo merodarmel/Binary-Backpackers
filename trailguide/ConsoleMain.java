@@ -13,6 +13,8 @@ import trailguide.model.ItemRepository;
 
 public class ConsoleMain {
     public static void main(String[] args) {
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now().toString());
         ItemRepository repository = new InMemoryItemRepository();
 
         System.out.println("=== CREATE ===");
