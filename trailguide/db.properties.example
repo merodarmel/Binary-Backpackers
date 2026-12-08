@@ -1,0 +1,5 @@
+# Trail Guide database settings, read by PersistentItemRepository.
+# Do not submit or share this file.
+url=jdbc:sqlite:trailguide.db
+user=none
+password=CHANGE_ME
