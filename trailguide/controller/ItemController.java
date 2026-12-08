@@ -161,3 +161,15 @@ public class ItemController {
         return trails;
     }
 }
+
+try {
+    loadSampleItemsIfEmpty();
+    refreshTable();
+    view.showMessage("Ready. " + repository.findAll().size() + " items loaded.");
+} catch (IllegalStateException e) {
+    reportFailure(e);
+    view.showErrorDialog(e.getMessage()
+                        + "\nThe windowwill open, but nothing can be saved until"
+                        + "\nthe database can be reached.");
+}
+
