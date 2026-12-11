@@ -94,7 +94,7 @@ public class PersistentItemRespository implements ItemRepository {
       ps.setInt(1, id);
       ps.executeUpdate();
     } catch (SQLException e) {
-        "Could not delete trail #" + id + ".", e);
+        throw new IllegalArgumentException("Could not delete trail #" + id + ".", e);
     }
   }
   private Item insert(Item trail) {
