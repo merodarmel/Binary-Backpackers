@@ -20,7 +20,7 @@ import java.util.Properties;
 * It will support retreiving, saving, updating, and deleting records while maintaining data between runs.
 **/
 
-public class PersistentItemRespository implements ItemRepository {
+public class PersistentItemRepository implements ItemRepository {
   private static final String SETTINGS_FILE = "db.properties";
   private static final String TABLE_EXISTS = 
     "SELECT COUNT(*) FROM user_tables WHERE table_name = 'ITEM'";
@@ -81,25 +81,25 @@ public class PersistentItemRespository implements ItemRepository {
   @Override
   public Item save(Item trail) {
     if (trail == null) {
-      throw new IllegalArgumentExcpetion("Cannot save a missing trail.");
+      throw new IllegalArgumentException("Cannot save a missing trail.");
     }
     return trail.getId() == 0 ? insert(trail) : update(trail);
   }
 
-  @override
+  @Override
   public void deleteById(int id) {
     try (Connection conn = connect();
-         PresparedStatement ps = conn.prepareStatement(DELETE)) {
+         PreparedStatement ps = conn.prepareStatement(DELETE)) {
 
       ps.setInt(1, id);
       ps.executeUpdate();
     } catch (SQLException e) {
-        throw new IllegalArgumentException("Could not delete trail #" + id + ".", e);
+        throw new IllegalStateException("Could not delete trail #" + id + ".", e);
     }
   }
   private Item insert(Item trail) {
     try (Connection conn = connect();
-         PresparedStatement ps = conn.prepareStatement(INSERT, new String[] {"ID"})) {
+         PreparedStatement ps = conn.prepareStatement(INSERT, new String[] {"ID"})) {
       fillParameters(ps, trail);
       ps.executeUpdate();
       try(ResultSet rs = ps.getGeneratedKeys()) {
@@ -116,10 +116,10 @@ public class PersistentItemRespository implements ItemRepository {
     int rowsChanged;
     
     try (Connection conn = connect();
-         PresparedStatement ps = conn.prepareStatement(UPDATE)) {
+         PreparedStatement ps = conn.prepareStatement(UPDATE)) {
         fillParameters(ps, trail);
         ps.setInt(5, trail.getId());
-        rowsChangedd = ps.executeUpdate();
+        rowsChanged = ps.executeUpdate();
     } catch (SQLException e) {
         throw new IllegalStateException("Could not update " + trail.getName() + ".", e);
     }
@@ -130,12 +130,12 @@ public class PersistentItemRespository implements ItemRepository {
   }
   private void fillParameters(PreparedStatement ps, Item trail) throws SQLException {
     ps.setString(1, trail.getName());
-    ps.setString(2, drink.getRegion());
-    ps.setFloat(3, trail.getLength());
+    ps.setString(2, trail.getRegion());
+    ps.setFloat(3, trail.getLengthMiles());
     ps.setInt(4, trail.isDogFriendly() ? 1 : 0);
   }
   private Item toTrail (ResultSet rs) throws SQLException {
-    return new Item(rs.getInt("ID"), rs.getString("NAME"), rs.getString("REGION"), rs.getFloat("LENGTH"), rs.getInt("ISDOGFRIENDLY") ==1);
+    return new Item(rs.getInt("ID"), rs.getString("NAME"), rs.getString("REGION"), rs.getFloat("LENGTH"), rs.getInt("DOGFRIENDLY") ==1);
   }
   private Connection connect() throws SQLException {
     if (url == null) {
@@ -165,7 +165,7 @@ public class PersistentItemRespository implements ItemRepository {
       st.executeUpdate(CREATE_TABLE);
     }
   }
-  private void loadSettings() throws SQLExecption {
+  private void loadSettings() throws SQLException {
     File file = new File(SETTINGS_FILE);
     if (!file.exists()) {
       throw new SQLException(SETTINGS_FILE + " not found in " 
@@ -176,12 +176,12 @@ public class PersistentItemRespository implements ItemRepository {
     try (FileInputStream in = new FileInputStream(file)) {
       settings.load(in);
     } catch (IOException e) {
-        throw new SQLException("Could not read + SETTINGS_FILE + ".", e);
+        throw new SQLException("Could not read "+ SETTINGS_FILE + ".", e);
     }
     url = settings.getProperty("url");
     user = settings.getProperty("user");
     password = settings.getProperty("password");
-    if(url == null || user == null || password == null {
+    if(url == null || user == null || password == null) {
       url = null;
       throw new SQLException(SETTINGS_FILE + " must set url, user and password.");
     }
