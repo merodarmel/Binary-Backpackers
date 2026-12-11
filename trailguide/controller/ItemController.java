@@ -24,10 +24,16 @@ public class ItemController {
         view.addDeleteListener(event -> deleteTrail());
         view.addClearListener(event -> clearForm());
         view.addSelectionListener(this::showSelectedTrail);
-
-        loadSampleTrailsIfEmpty();
-        refreshTable();
-        view.showMessage("Ready. " + repository.findAll().size() + " trails loaded.");
+        try {
+            loadSampleTrailsIfEmpty();
+            refreshTable();
+            view.showMessage("Ready. " + repository.findAll().size() + " items loaded.");
+        } catch (IllegalStateException e) {
+            reportFailure(e);
+            view.showErrorDialog(e.getMessage()
+                    + "\nThe windowwill open, but nothing can be saved until"
+                    + "\nthe database can be reached.");
+        }
     }
 
     private void createTrail() {
@@ -136,7 +142,7 @@ public class ItemController {
         }
     }
 
-    private void reportFailure(IllegalStateExecption e) {
+    private void reportFailure(IllegalStateException e) {
         view.showError(e.getMessage() + " Nothing was changed.");
         System.err.println("Storage problem: " + e.getMessage() + " Cause: " + e.getCause());
     }
@@ -170,15 +176,3 @@ public class ItemController {
         return trails;
     }
 }
-
-try {
-    loadSampleItemsIfEmpty();
-    refreshTable();
-    view.showMessage("Ready. " + repository.findAll().size() + " items loaded.");
-} catch (IllegalStateException e) {
-    reportFailure(e);
-    view.showErrorDialog(e.getMessage()
-                        + "\nThe windowwill open, but nothing can be saved until"
-                        + "\nthe database can be reached.");
-}
-
